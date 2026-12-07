@@ -1,6 +1,6 @@
 {
   "name": "korean-income-cert",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "본인 승인 후 일용·간이·용역 소득 내역을 조회하는 Node.js 라이브러리 | Look up Korean daily, simplified and service income records after phone approval.",
   "keywords": [
     "korean",
