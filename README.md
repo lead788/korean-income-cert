@@ -6,6 +6,8 @@
 
 의존성 없음 · Node.js 18+ · TypeScript 타입 포함 · ESM/CommonJS 지원
 
+[에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert) · [인증키 발급](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert) · [개발가이드](https://apick.app/dev_guide/data_income_by_payer?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert) · [REST 연동 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert) · [전체 API](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert)
+
 > 이 기능은 [에이픽(APICK)](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert)의 일부입니다. **인증키 하나로 계좌·신분증·사업자·등기·차량·부동산·택배·OCR·AI 생성까지 에이픽의 모든 API를 그대로 쓸 수 있습니다.**
 
 ## 30초 시작
@@ -22,6 +24,22 @@ const result = await requestIncomeByPayer({ name: 'sample-name', birthDate: 'sam
 console.log(result.data);
 ```
 
+## 에이픽 인증키 발급받기
+
+1. [에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert)에서 회원가입합니다. 승인·심사·계약은 없고, 가입하면 무료 포인트가 지급됩니다.
+2. 로그인한 뒤 [마이페이지](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert)의 내 정보에서 API 인증키를 발급받아 복사합니다.
+3. 터미널에서 환경변수로 등록합니다. 코드에는 키를 직접 적지 않는 것을 권장합니다.
+
+```bash
+# macOS / Linux
+export APICK_API_KEY=YOUR_API_KEY
+
+# Windows PowerShell
+$env:APICK_API_KEY = "YOUR_API_KEY"
+```
+
+같은 인증키로 이 패키지뿐 아니라 에이픽의 모든 API를 쓸 수 있습니다. 시작 방법은 [시작하기 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert)에서 자세히 볼 수 있습니다.
+
 ## 먼저 요금 없이 체험하기
 
 1. [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert)에 가입하고 인증키를 발급받습니다. 가입하면 무료 포인트가 지급됩니다.
@@ -29,6 +47,48 @@ console.log(result.data);
 
 ```js
 await requestIncomeByPayer({ name: 'sample-name', birthDate: 'sample-birthDate', phone: 'sample-phone', authProvider: 'sample-authProvider', telco: 'sample-telco' }, { test: true });
+```
+
+## REST API 로 직접 호출하기 (RESTful 연동 가이드)
+
+라이브러리 없이 어떤 언어에서든 HTTP 로 호출할 수 있습니다. 요청 주소는 `https://apick.app` 이고, 인증은 `Authorization: Bearer <인증키>` 헤더로 합니다. 주소 끝에 `/test` 를 붙이면 요금 없이 응답 형식을 확인할 수 있습니다.
+
+**소득 내역 조회 요청** — 요금 없이 먼저 확인(`/test`):
+
+```bash
+curl -X POST https://apick.app/rest/req_income_by_payer/test \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"sample-name","birthDate":"sample-birthDate","phone":"sample-phone","authProvider":"sample-authProvider","telco":"sample-telco"}'
+```
+
+실제 호출은 같은 요청에서 주소의 `/test` 만 빼면 됩니다:
+
+```bash
+curl -X POST https://apick.app/rest/req_income_by_payer \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"sample-name","birthDate":"sample-birthDate","phone":"sample-phone","authProvider":"sample-authProvider","telco":"sample-telco"}'
+```
+
+- 성공하면 JSON(또는 PDF 파일)이 오고, 오류는 HTTP 상태와 `error` 정보로 옵니다. 오류 응답은 요금이 차감되지 않습니다.
+- 모든 입력값·응답 예시·오류 코드는 [소득 내역 조회 요청 개발가이드](https://apick.app/dev_guide/data_income_by_payer?utm_source=github&utm_medium=lib&utm_campaign=korean-income-cert)에 있습니다.
+
+## 라이브러리로 바로 호출하기
+
+먼저 `npm install korean-income-cert` 를 한 뒤 한 줄로 응답을 확인해 볼 수 있습니다(Node.js 18+).
+
+```bash
+node -e "require('korean-income-cert').requestIncomeByPayer({'name':'sample-name','birthDate':'sample-birthDate','phone':'sample-phone','authProvider':'sample-authProvider','telco':'sample-telco'}, { test: true }).then(console.log)"
+```
+
+코드에서는 인증키를 환경변수(`APICK_API_KEY`)로 두면 옵션 없이 바로 호출됩니다.
+
+```js
+const { requestIncomeByPayer } = require('korean-income-cert');
+
+const result = await requestIncomeByPayer({ name: 'sample-name', birthDate: 'sample-birthDate', phone: 'sample-phone', authProvider: 'sample-authProvider', telco: 'sample-telco' });
+console.log(result);
 ```
 
 ## 제공 함수
