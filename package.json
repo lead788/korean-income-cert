@@ -1,0 +1,52 @@
+{
+  "name": "korean-income-cert",
+  "version": "1.0.0",
+  "description": "본인 승인 후 일용·간이·용역 소득 내역을 조회하는 Node.js 라이브러리 | Look up Korean daily, simplified and service income records after phone approval.",
+  "keywords": [
+    "korean",
+    "korea",
+    "income",
+    "income-history",
+    "freelancer",
+    "tax",
+    "소득내역조회",
+    "일용소득",
+    "용역소득",
+    "간이지급명세",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/data_income_by_payer?utm_source=npm&utm_medium=lib&utm_campaign=korean-income-cert",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-income-cert.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-income-cert/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
