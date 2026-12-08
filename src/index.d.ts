@@ -11,7 +11,7 @@ export interface ApickResponse<T = Record<string, unknown>> {
 	data: T;
 	api: { success: boolean; cost: number; ms?: number; pl_id?: number };
 }
-export interface ApickPdfResult { status: number; contentType: "application/pdf"; buffer: Buffer; }
+export interface ApickPdfResult { status: number; contentType: string; buffer: Buffer; }
 export interface ApickWaiting { status: 202; waiting: true; retryAfter: number | null; data: unknown; api?: unknown; }
 export class ApickError extends Error {
 	status: number;

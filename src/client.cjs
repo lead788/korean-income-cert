@@ -91,7 +91,7 @@ async function request(def, input, options) {
 	const method = def.method || 'POST';
 	const url = base + filled.path + (opts.test ? '/test' : '') + (method === 'GET' ? toQuery(filled.body) : '');
 	const hasFile = Object.keys(filled.body).some(function (k) { return isFileLike(filled.body[k]); });
-	const headers = { Authorization: 'Bearer ' + key, Accept: 'application/json, application/pdf' };
+	const headers = { Authorization: 'Bearer ' + key, Accept: 'application/json, application/pdf, audio/mpeg, video/mp4' };
 	let payload;
 	if (method !== 'GET') {
 		if (hasFile) { payload = buildForm(filled.body); } else { headers['Content-Type'] = 'application/json'; payload = JSON.stringify(filled.body); }
@@ -114,9 +114,10 @@ async function request(def, input, options) {
 	}
 
 	const type = String(res.headers.get('content-type') || '');
-	if (res.ok && /application\/pdf/i.test(type)) {
+	// 파일 응답(PDF·음성·영상)은 JSON 으로 읽지 않고 그대로 돌려준다.
+	if (res.ok && /^(application\/pdf|audio\/|video\/)/i.test(type)) {
 		const buffer = Buffer.from(await res.arrayBuffer());
-		return { status: res.status, contentType: 'application/pdf', buffer: buffer };
+		return { status: res.status, contentType: type.split(';')[0].trim().toLowerCase(), buffer: buffer };
 	}
 
 	let json = null;
